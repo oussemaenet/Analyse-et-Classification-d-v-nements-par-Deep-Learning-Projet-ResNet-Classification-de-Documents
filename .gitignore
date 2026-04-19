@@ -1,6 +1,42 @@
+# Data & artefacts
 /data
 /checkpoints
-serving/__pycache__
-# Ignore trained model checkpoints
-*.ckpt
 artifacts/
+*.ckpt
+*.pth
+*.pt
+*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual envs
+.venv/
+venv/
+env/
+.python-version
+
+# Packaging
+build/
+dist/
+
+# Jupyter
+*.ipynb_checkpoints
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Secrets / env
+.env
+.env.local

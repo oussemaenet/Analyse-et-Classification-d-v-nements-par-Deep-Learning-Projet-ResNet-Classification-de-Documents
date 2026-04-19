@@ -10,9 +10,12 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    environment:
+      SERVING_API_URL: http://serving-api:8080/predict
     volumes:
       - ./:/app
     ports:
       - "8081:8081"
     networks:
       - serving_prod_net
+    restart: unless-stopped

@@ -1,0 +1,12 @@
+line-length = 120
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "I"]
+ignore = [
+    "E501",
+    "E402",
+]
+
+[lint.per-file-ignores]
+"serving/ResNetClassifier.py" = ["F821"]

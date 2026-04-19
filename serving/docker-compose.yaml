@@ -1,7 +1,8 @@
 version: '3.8'
 
 networks:
-  prod_net:
+  serving_prod_net:
+    name: serving_prod_net
     driver: bridge
 
 services:
@@ -10,13 +11,15 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    command: bash -c "pip install --upgrade pip && pip install -r requirements.txt && uvicorn api:app --reload --host 0.0.0.0 --port 8080"
+    environment:
+      MODEL_CHECKPOINT: /artifacts/residual_best_model.ckpt
     volumes:
-      - ../data:/data
-      - ../scripts:/app/scripts
-      - ../artifacts:/artifacts
+      - ../data:/data:ro
+      - ../scripts:/app/scripts:ro
+      - ../artifacts:/artifacts:ro
       - ./:/app
     ports:
       - "8080:8080"
     networks:
-      - prod_net
+      - serving_prod_net
+    restart: unless-stopped
